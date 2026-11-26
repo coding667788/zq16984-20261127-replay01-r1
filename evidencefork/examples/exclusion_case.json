@@ -1,0 +1,204 @@
+{
+  "initial_image": {
+    "pages": [
+      {
+        "page": "P1",
+        "value": "0000",
+        "sequence": 0,
+        "digest": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+      },
+      {
+        "page": "P2",
+        "value": "1010",
+        "sequence": 0,
+        "digest": "430c0c4e4652189800774c572e360ae56f0245079e763c995751ba15ba25c454"
+      },
+      {
+        "page": "P3",
+        "value": "2020",
+        "sequence": 0,
+        "digest": "6c179f21e6f62b629055d8ab40f454ed02e48b68563913473b857d3638e23b28"
+      }
+    ]
+  },
+  "write_log": [
+    {
+      "id": "T1",
+      "commit_interval": [
+        10,
+        20
+      ],
+      "after": [],
+      "writes": [
+        {
+          "page": "P1",
+          "value": "aaaa",
+          "digest": "4f377ce906c6f4713d968ff2d8b7b9b5ffd0833751c8030e8f6368fd322a4de9"
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "commit_interval": [
+        15,
+        30
+      ],
+      "after": [
+        "T1"
+      ],
+      "writes": [
+        {
+          "page": "P2",
+          "value": "bbbb",
+          "digest": "ebc5c77c9d45a0be204ab9bbcfbea3dfeb7a1e943882d348478bf4e1154d3408"
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "commit_interval": [
+        25,
+        40
+      ],
+      "after": [
+        "T2"
+      ],
+      "writes": [
+        {
+          "page": "P1",
+          "value": "cccc",
+          "digest": "e3966e3275be536a16092ec0cadf1638f718218e616fbbe8ff1c5e67fff4def2"
+        },
+        {
+          "page": "P3",
+          "value": "dddd",
+          "digest": "985930b3c0d5b34d8f750c8b879cde6480224c5d39f093d66489e4d98ceb4a42"
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "id": "G1",
+      "offset_interval": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "G2",
+      "offset_interval": [
+        -3,
+        3
+      ]
+    }
+  ],
+  "fault_domains": [
+    "D1",
+    "D2",
+    "D3"
+  ],
+  "checkpoints": [
+    22,
+    35
+  ],
+  "exclusion_budget": 1,
+  "observations": [
+    {
+      "id": "O1",
+      "source": "S1",
+      "fault_domain": "D1",
+      "generation": "G1",
+      "window": [
+        5,
+        15
+      ],
+      "reads": [
+        {
+          "page": "P1",
+          "value": "aaaa",
+          "sequence": 1,
+          "digest": "4f377ce906c6f4713d968ff2d8b7b9b5ffd0833751c8030e8f6368fd322a4de9"
+        },
+        {
+          "page": "P2",
+          "value": "1010",
+          "sequence": 0,
+          "digest": "430c0c4e4652189800774c572e360ae56f0245079e763c995751ba15ba25c454"
+        }
+      ]
+    },
+    {
+      "id": "O2",
+      "source": "S2",
+      "fault_domain": "D1",
+      "generation": "G1",
+      "window": [
+        24,
+        26
+      ],
+      "reads": [
+        {
+          "page": "P1",
+          "value": "aaaa",
+          "sequence": 1,
+          "digest": "4f377ce906c6f4713d968ff2d8b7b9b5ffd0833751c8030e8f6368fd322a4de9"
+        },
+        {
+          "page": "P2",
+          "value": "bbbb",
+          "sequence": 1,
+          "digest": "ebc5c77c9d45a0be204ab9bbcfbea3dfeb7a1e943882d348478bf4e1154d3408"
+        }
+      ]
+    },
+    {
+      "id": "O3",
+      "source": "S3",
+      "fault_domain": "D2",
+      "generation": "G2",
+      "window": [
+        38,
+        42
+      ],
+      "reads": [
+        {
+          "page": "P1",
+          "value": "cccc",
+          "sequence": 2,
+          "digest": "e3966e3275be536a16092ec0cadf1638f718218e616fbbe8ff1c5e67fff4def2"
+        },
+        {
+          "page": "P2",
+          "value": "bbbb",
+          "sequence": 1,
+          "digest": "ebc5c77c9d45a0be204ab9bbcfbea3dfeb7a1e943882d348478bf4e1154d3408"
+        },
+        {
+          "page": "P3",
+          "value": "dddd",
+          "sequence": 1,
+          "digest": "985930b3c0d5b34d8f750c8b879cde6480224c5d39f093d66489e4d98ceb4a42"
+        }
+      ]
+    },
+    {
+      "id": "O4",
+      "source": "S4",
+      "fault_domain": "D3",
+      "generation": "G2",
+      "window": [
+        1,
+        5
+      ],
+      "reads": [
+        {
+          "page": "P1",
+          "value": "aaaa",
+          "sequence": 1,
+          "digest": "4f377ce906c6f4713d968ff2d8b7b9b5ffd0833751c8030e8f6368fd322a4de9"
+        }
+      ]
+    }
+  ]
+}
